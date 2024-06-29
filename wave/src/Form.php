@@ -17,7 +17,6 @@ class Form extends Model
     protected $fillable = [
         'name',
         'slug',
-        'description',
         'fields',
         'is_active',
     ];
@@ -43,5 +42,13 @@ class Form extends Model
         $fields = $this->fields;
 
         return $fields[$fieldKey] ?? null;
+    }
+
+    /**
+     * Get the form entries for the form.
+     */
+    public function entries()
+    {
+        return $this->hasMany(FormEntry::class);
     }
 }
