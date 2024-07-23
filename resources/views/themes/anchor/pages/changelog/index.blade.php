@@ -10,7 +10,6 @@
 
 <x-dynamic-component 
 	:component="$layout"
-	bodyClass="bg-zinc-50"
 >
 
     
