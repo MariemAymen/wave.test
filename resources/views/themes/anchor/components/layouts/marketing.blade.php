@@ -5,10 +5,6 @@
 </head>
 <body class="flex flex-col min-h-screen overflow-x-hidden @if($bodyClass ?? false){{ $bodyClass }}@endif">
 
-    @if(config('wave.demo') && Request::is('/'))
-        {{-- @include('theme::partials.demo-header') --}}
-    @endif
-    
     <x-marketing.elements.header />
 
     <main class="overflow-x-hidden flex-grow pt-24">
