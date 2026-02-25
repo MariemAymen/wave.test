@@ -4,6 +4,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+bootstrap/cache/
 .env
 bootstrap/cache/config.php
 bootstrap/cache/*.php
