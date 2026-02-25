@@ -5,6 +5,8 @@
 /storage/pail
 /vendor
 .env
+bootstrap/cache/config.php
+bootstrap/cache/*.php
 .env.backup
 .phpunit.result.cache
 .phpunit.cache
