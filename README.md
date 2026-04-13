@@ -1,60 +1,334 @@
-<p align="center"><a href="https://devdojo.com/wave" target="_blank"><img src="https://cdn.devdojo.com/images/october2024/wave-logo.png" width="200"></a></p>
+# 🚀 Déploiement de Wave avec Ansible
 
-<p align="center">
-<a href="https://github.com/thedevdojo/wave/actions"><img src="https://github.com/thedevdojo/wave/actions/workflows/tests.yml/badge.svg" alt="Build Status"></a>
-<a href="https://github.com/thedevdojo/wave"><img src="https://img.shields.io/github/v/release/thedevdojo/wave" alt="Latest Stable Version"></a>
-<a href="https://github.com/thedevdojo/wave"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
-<a href="https://herd.laravel.com/new?starter-kit=devdojo/wave"><img src="https://img.shields.io/badge/Install%20with%20Herd-f55247?logo=laravel&logoColor=white"></a>
-</p>
+## 📌 À propos
 
-Wave is a SaaS framework, built with <a href="https://laravel.com">Laravel</a>, that will make building your SaaS application fun and easier than ever before. <a href="https://devdojo.com/wave/docs" target="_blank">View the full docs here</a>.
+Ce projet utilise l'application open source **Wave** (Laravel SaaS starter kit).
 
-Wave provides you with all the essential features found in many popular SaaS platforms, allowing you to quickly transform your idea into a profitable SaaS product. Here are a handful of features that Wave provides:
+👉 Je ne suis pas l’auteur de l’application, mais j’ai réalisé :
 
- - <a href="https://devdojo.com/wave/docs/features/auth" target="_blank">Authentication</a>
- - <a href="https://devdojo.com/wave/docs/features/user-profiles" target="_blank">User Profiles</a>
- - <a href="https://devdojo.com/wave/docs/features/user-impersonations" target="_blank">User Impersonations</a>
- - <a href="https://devdojo.com/wave/docs/features/billing" target="_blank">Billing</a>
- - <a href="https://devdojo.com/wave/docs/features/subscription-plans" target="_blank">Subscription Plans</a>
- - <a href="https://devdojo.com/wave/docs/features/roles-permissions" target="_blank">Roles & Permissions</a>
- - <a href="https://devdojo.com/wave/docs/features/notifications" target="_blank">User Notifications</a>
- - <a href="https://devdojo.com/wave/docs/features/changelog" target="_blank">Changelog</a>
- - <a href="https://devdojo.com/wave/docs/features/blog" target="_blank">Blog</a>
- - <a href="https://devdojo.com/wave/docs/features/pages" target="_blank">Pages</a>
- - <a href="https://devdojo.com/wave/docs/features/api" target="_blank">API</a>
- - <a href="https://devdojo.com/wave/docs/features/admin" target="_blank">Admin</a>
- - <a href="https://devdojo.com/wave/docs/features/themes" target="_blank">Themes</a>
- - <a href="https://devdojo.com/wave/docs/features/plugins" target="_blank">Plugins</a>
+* L’installation et la configuration d’Ansible
+* La mise en place d’une connexion SSH sécurisée
+* L’automatisation complète du déploiement de Wave avec Ansible
 
-Be sure to view a list of <a href="https://devdojo.com/wave/docs/features/auth" target="_blank">all features here</a>.
+---
 
-## Demo
+## 🎯 Objectifs
 
-You can view a <a href="https://devdojo.com/wave/demo" target="_blank">live demo here</a>, which will also allow you to preview all the <a href="https://devdojo.com/wave/themes" target="_blank">available themes</a>.
+* Automatiser le déploiement d'une application web
+* Mettre en place une infrastructure reproductible
+* Utiliser Ansible pour le provisioning
 
-<a href="https://devdojo.com/wave/demo" target="_blank"><img src="https://cdn.devdojo.com/images/august2024/wave-anchor-theme.jpeg" alt="Wave Anchor Theme Preview"></a>
+---
 
-## Installation
+## ⚙️ Prérequis
 
-There are two ways to install Wave, you can install it via the automated installer or manually.
+* Ubuntu 22.04
+* Accès sudo
+* Connexion Internet
 
-Click here to <a href="https://devdojo.com/wave/docs/install" target="_blank">view the full installation instructions</a>.
+---
 
-## Support the Project
+# 🧩 Installation d’Ansible (Machine Master)
 
-The best way to support this project is to support us by subscribing to a <a href="https://devdojo.com/pro">DevDojo Pro</a> account. This will give you access to <a href="https://devdojo.com/wave/pro">premium content</a> to help you build your SaaS even quicker. Also, make sure to tell your friends and <a href="https://github.com/thedevdojo/wave/compare" target="_blank">submit a PR</a> if you want to contribute.
+## 1. Mise à jour du système
 
-We've also got a full video series on how you can setup, build, and configure Wave. 🍿 You can watch first few videos for free, and additional videos will require a [DevDojo Pro](https://devdojo.com/wave/pro) subscription. By subscribing to a [DevDojo Pro](https://devdojo.com/pro) subscription you will also be supporting the ongoing development of this project. It's a win win! 🙌
+```bash
+sudo apt update && sudo apt upgrade -y
+```
 
-[Click here to watch the Wave Video Course](https://devdojo.com/wave/videos).
+## 2. Installer Ansible
+
+```bash
+sudo apt install software-properties-common -y
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install ansible -y
+```
+
+## 3. Vérifier l'installation
+
+```bash
+ansible --version
+```
+
+---
+
+# 🔐 Configuration SSH
+
+## 1. Générer une clé SSH
+
+```bash
+ssh-keygen -t rsa -b 4096
+```
+
+## 2. Copier la clé vers la machine distante
+
+```bash
+ssh-copy-id noc@173.240.15.234
+```
+
+👉 Accepter avec `yes`, puis entrer le mot de passe de la machine distante.
+
+## 3. Tester la connexion
+
+```bash
+ssh noc@173.240.15.234
+```
+
+✔️ Si aucune demande de mot de passe → connexion OK
+
+---
+
+# 📁 Configuration de l’inventaire Ansible
+
+Créer un fichier :
+
+```bash
+nano inventory.ini
+```
+
+Ajouter :
+
+```ini
+[myservers]
+173.240.15.234
+```
+
+👉 Alternative : modifier `/etc/ansible/hosts`
+
+---
+
+# 🧪 Test de connexion avec Ansible
+
+```bash
+ansible -i inventory.ini myservers -m ping
+```
+
+Résultat attendu :
+
+```json
+173.240.15.234 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+```
+
+---
+
+# 🚀 Playbook de déploiement Wave
+
+## 📄 Fichier : `wave.yml`
+
+```yaml
+---
+- hosts: myservers
+  remote_user: noc
+  become: yes
+
+  vars:
+    wave_dir: /var/www/wave
+    app_url: "173.240.15.234"
+    db_name: "wave"
+    db_user: "wave-user"
+    db_password: "wave23"
+
+  tasks:
+    - name: Mettre à jour le serveur
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Installer les dépendances PHP et Composer
+      apt:
+        name:
+          - php8.1
+          - php8.1-cli
+          - php8.1-fpm
+          - php8.1-mysql
+          - php8.1-xml
+          - php8.1-mbstring
+          - php8.1-curl
+          - php8.1-zip
+          - php8.1-bcmath
+          - php8.1-gd
+          - unzip
+          - curl
+          - git
+          - nginx
+          - mysql-server
+          - python3-pip
+          - pkg-config
+          - libmysqlclient-dev
+        state: present
+
+    - name: Installer mysqlclient pour Python 3
+      pip:
+        name: mysqlclient
+        executable: pip3
+
+    - name: Installer Composer
+      shell: |
+        curl -sS https://getcomposer.org/installer | php
+        mv composer.phar /usr/local/bin/composer
+
+    - name: Redémarrer PHP-FPM
+      service:
+        name: php8.1-fpm
+        state: restarted
+
+    - name: Configurer MySQL
+      mysql_user:
+        name: "{{ db_user }}"
+        password: "{{ db_password }}"
+        priv: '{{ db_name }}.*:ALL'
+        host: '%'
+        state: present
+
+    - name: Créer la base de données Wave
+      mysql_db:
+        name: "{{ db_name }}"
+        state: present
+
+    - name: Changer le propriétaire du répertoire Wave
+      file:
+        path: "{{ wave_dir }}"
+        owner: noc
+        group: noc
+        state: directory
+
+    - name: Ajouter le répertoire Wave comme sûr pour Git
+      command: git config --global --add safe.directory "{{ wave_dir }}"
+      become: no
+      become_user: noc
+
+    - name: Cloner le projet Wave
+      git:
+        repo: 'https://github.com/thedevdojo/wave.git'
+        dest: "{{ wave_dir }}"
+        version: main
+
+    - name: Copier le fichier .env
+      copy:
+        src: "{{ wave_dir }}/.env.example"
+        dest: "{{ wave_dir }}/.env"
+        remote_src: yes
+
+    - name: Mettre à jour le fichier .env
+      lineinfile:
+        path: "{{ wave_dir }}/.env"
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+      loop:
+        - { regexp: '^APP_URL=', line: "APP_URL=http://{{ app_url }}" }
+        - { regexp: '^DB_CONNECTION=', line: "DB_CONNECTION=mysql" }
+        - { regexp: '^DB_HOST=', line: "DB_HOST=127.0.0.1" }
+        - { regexp: '^DB_PORT=', line: "DB_PORT=3306" }
+        - { regexp: '^DB_DATABASE=', line: "DB_DATABASE={{ db_name }}" }
+        - { regexp: '^DB_USERNAME=', line: "DB_USERNAME={{ db_user }}" }
+        - { regexp: '^DB_PASSWORD=', line: "DB_PASSWORD={{ db_password }}" }
+
+    - name: Installer les dépendances PHP avec Composer
+      command: chdir="{{ wave_dir }}" composer install --no-interaction
+
+    - name: Exécuter les migrations et initialiser la base de données
+      shell: |
+        php artisan migrate
+        php artisan db:seed
+        php artisan key:generate
+      args:
+        chdir: "{{ wave_dir }}"
+
+    - name: Créer la configuration Nginx pour Wave
+      copy:
+        dest: /etc/nginx/sites-available/wave
+        content: |
+          server {
+              listen 80;
+              server_name {{ app_url }};
+              root {{ wave_dir }}/public;
+              index index.php index.html index.htm;
+
+              location / {
+                  try_files $uri $uri/ /index.php?$query_string;
+              }
+
+              location ~ \.php$ {
+                  include snippets/fastcgi-php.conf;
+                  fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+                  fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                  include fastcgi_params;
+              }
+          }
+
+    - name: Activer la configuration Nginx
+      file:
+        src: /etc/nginx/sites-available/wave
+        dest: /etc/nginx/sites-enabled/wave
+        state: link
+
+    - name: Vérifier la configuration Nginx
+      command: nginx -t
+
+    - name: Redémarrer Nginx
+      service:
+        name: nginx
+        state: restarted
+
+    - name: Attribuer les permissions correctes pour le projet
+      file:
+        path: "{{ wave_dir }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+        recurse: yes
+
+    - name: Attribuer les permissions correctes pour le répertoire public
+      file:
+        path: "{{ wave_dir }}/public"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+        recurse: yes
 
 
-## Documentation
+---
 
-Checkout the [official documentation here](https://devdojo.com/wave/docs).
+# ▶️ Exécution du playbook
 
-## Sponsors
+```bash
+ansible-playbook wave.yml -i /etc/ansible/hosts -vv
+```
 
-Wave is proudly supported by our amazing sponsors. A big thank you to:
+---
 
-[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%203.svg)](https://www.digitalocean.com/?refcode=dc19b9819d06&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
+# 📊 Résumé
+
+1. Installer Ansible
+2. Configurer SSH
+3. Ajouter la machine distante
+4. Tester avec Ansible
+5. Déployer Wave automatiquement
+
+---
+
+# 🔗 Projet original
+
+Wave est une application open source disponible ici :
+https://github.com/thedevdojo/wave
+
+---
+
+# 👩‍💻 Auteur
+
+Mhiri Mariem
+
+---
+
+# 🚀 Améliorations futures
+
+* Déploiement avec Docker
+* CI/CD (GitLab CI / GitHub Actions)
+* Monitoring (Prometheus / Grafana)
+* HTTPS avec Let's Encrypt
+
